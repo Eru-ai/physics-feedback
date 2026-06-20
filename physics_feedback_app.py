@@ -30,8 +30,8 @@ with st.expander("ℹ️  How to use this tool"):
     st.markdown(
         """
 **Steps:**
-1. **Your report** (left): paste or upload your full Physics practical report.
-2. **Practical brief** (right, optional): paste the task / investigation question your teacher set — gives more context.
+1. **Practical brief** (left, optional): paste or upload the task / investigation question your teacher set.
+2. **Your report** (right): paste or upload your full Physics practical report.
 3. Hit **Get Feedback** and wait a few seconds.
 
 **Where this focuses:** the Discussion section. That's where Excellence is decided — comprehensive analysis, linking findings to physics principles, evaluating validity, error analysis, justified improvements.
@@ -65,8 +65,6 @@ def read_uploaded_file(uploaded_file):
 # --- Input area ---
 col1, col2 = st.columns(2)
 
-col1, col2 = st.columns(2)
-
 with col1:
     st.subheader("Practical Brief (optional)")
     brief_file = st.file_uploader(
@@ -96,21 +94,6 @@ with col2:
         placeholder="Paste your full practical report — Aim, Method, Results, Discussion, Conclusion...",
     )
     report = read_uploaded_file(report_file) if report_file else report_text_area
-
-with col2:
-    st.subheader("Practical Brief (optional)")
-    brief_file = st.file_uploader(
-        "Upload .txt or .docx",
-        type=["txt", "docx"],
-        key="brief_upload",
-    )
-    brief_text_area = st.text_area(
-        "Or paste here",
-        height=300,
-        key="brief_text",
-        placeholder="Paste the task / question your teacher set (optional but helps grade accuracy)...",
-    )
-    brief = read_uploaded_file(brief_file) if brief_file else brief_text_area
 
 # --- Generate feedback ---
 if st.button("Get Feedback", type="primary", use_container_width=True):
